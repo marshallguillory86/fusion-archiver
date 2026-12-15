@@ -1,0 +1,2 @@
+# The local pipeline run before every push: what CI runs, on one Python version.
+uvx ruff check . && uvx bandit -q -r FusionArchiver && uv run --no-project --with pytest --with pytest-cov python -m pytest -q --cov=archiver_core --cov-report=term-missing --cov-fail-under=90
