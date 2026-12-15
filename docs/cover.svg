@@ -32,6 +32,8 @@
       <text x="575" y="449" text-anchor="middle">Inventory</text>
     </g>
 
+    <text x="80" y="507" font-size="26" font-weight="500" fill="#8a9cc0">by <tspan font-weight="600" fill="#eaf0ff">Marshall Guillory</tspan></text>
+
     <text x="80" y="548" font-family="DejaVu Sans Mono, monospace" font-size="19" fill="#94a3b8">tested on a 1,917-document hub</text>
   </g>
 
