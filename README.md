@@ -93,4 +93,4 @@ CI runs all of the above on Linux, macOS and Windows with Python 3.10 and 3.12.
 
 ## License
 
-[MIT](LICENSE). Autodesk and Fusion are trademarks of Autodesk, Inc. This project is not affiliated with or endorsed by Autodesk.
+[MIT](LICENSE). Autodesk and Fusion are trademarks of Autodesk, Inc. FusionArchiver is not affiliated with or endorsed by Autodesk.
