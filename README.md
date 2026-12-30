@@ -89,7 +89,7 @@ ruff check .
 bandit -q -r FusionArchiver
 ```
 
-CI runs all of the above on every pull request, on Linux with Python 3.10. Each release is also tested on Linux, macOS and Windows with Python 3.10 and 3.12.
+CI runs the tests on every pull request, on Linux with Python 3.10, with the `ruff` and `bandit` checks beside them. The tests also run on Linux, macOS and Windows with Python 3.10 and 3.12 when a release is tagged.
 
 ## License
 
