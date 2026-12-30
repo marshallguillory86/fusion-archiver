@@ -2,7 +2,7 @@
 
 ![FusionArchiver: bulk-export every Autodesk Fusion document, latest version only, with your designs sorted from imported models](docs/cover.png)
 
-[![CI](https://github.com/marshallguillory86/fusion-archiver/actions/workflows/ci.yml/badge.svg)](https://github.com/marshallguillory86/fusion-archiver/actions/workflows/ci.yml)
+[![CI](https://github.com/marshallguillory86/fusion-archiver/actions/workflows/ci.yml/badge.svg?event=pull_request)](https://github.com/marshallguillory86/fusion-archiver/actions/workflows/ci.yml)
 
 Bulk-export **every document in your Autodesk Fusion hub** to local files, **latest version only**, with your own designs sorted apart from the models you imported.
 
@@ -89,8 +89,8 @@ ruff check .
 bandit -q -r FusionArchiver
 ```
 
-CI runs all of the above on Linux, macOS and Windows with Python 3.10 and 3.12.
+CI runs the tests on every pull request, on Linux with Python 3.10, with the `ruff` and `bandit` checks beside them. The tests also run on Linux, macOS and Windows with Python 3.10 and 3.12 when a release is tagged.
 
 ## License
 
-[MIT](LICENSE). Autodesk and Fusion are trademarks of Autodesk, Inc. This project is not affiliated with or endorsed by Autodesk.
+[MIT](LICENSE). Autodesk and Fusion are trademarks of Autodesk, Inc. FusionArchiver is not affiliated with or endorsed by Autodesk.

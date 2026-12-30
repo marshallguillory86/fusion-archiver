@@ -1,0 +1,65 @@
+# One maintainability-agent (MA) run per pull-request revision.
+#
+# Template: this file is copied byte for byte to
+# .github/workflows/maintainability.yml in all participating
+# repositories. Do not edit a copy; edit the shared template
+# (workspace/claude/templates/maintainability.yml) and copy it out.
+#
+# The local hook does not run MA. It reads this run's result for the PR's
+# exact head SHA: workflow "Maintainability", job "MA". Renaming either, or
+# changing the triggers, breaks that contract; scripts/ma_workflow_contract.py
+# and its tests hold it.
+#
+# Each repo's own maintainability-agent.json is the config. MA audits only
+# what the PR changed (base...head) and fails the job on a hard gate.
+name: Maintainability
+
+# A new PR and each new push to it: one run per head revision. No push
+# trigger, no manual or scheduled run, no reopen: a reopened PR's head was
+# already audited at that SHA.
+"on":
+  pull_request:
+    types: [opened, synchronize]
+
+# Read only. No secrets are used, and a compromised dependency in this job
+# cannot write to the repository.
+permissions:
+  contents: read
+
+# A newer revision of the same PR replaces a run still in progress.
+concurrency:
+  group: maintainability-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  ma:
+    name: MA
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # The PR's exact head commit, not the merge commit GitHub builds.
+          ref: ${{ github.event.pull_request.head.sha }}
+          # Full history, so base...head resolves.
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: marshallguillory86/maintainability-agent@db2855022e4b639689a03096bf0efbc8c42be84c
+        with:
+          config: maintainability-agent.json
+          changed-only: ${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}
+          fail-on-gate: "true"
+          record-history: "false"
+
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        if: always()
+        with:
+          name: maintainability-${{ github.event.pull_request.head.sha }}
+          path: |
+            maintainability-report.md
+            maintainability-remediation-prompt.md
+            maintainability-pr-comment.md
+            maintainability.sarif
+          if-no-files-found: warn
+          retention-days: 30
