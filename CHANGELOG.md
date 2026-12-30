@@ -1,6 +1,10 @@
 # Changelog
 
-All notable changes to this project are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+All notable changes to FusionArchiver are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+### Changed
+- A pull request runs the tests once, on Linux with Python 3.10. Linux, macOS and Windows with Python 3.10 and 3.12 are tested when a release is tagged.
 
 ## [1.2.2] - 2026-11-25
 ### Fixed
